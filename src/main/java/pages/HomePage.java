@@ -2,6 +2,7 @@ package pages;
 import utils.Framework;
 import base.BasePage;
 import org.openqa.selenium.By;
+import pages.LoginPage;
 
 public class HomePage extends BasePage {
     // Data
@@ -22,4 +23,22 @@ public class HomePage extends BasePage {
         return isItemActive(activeHomeStyleLocator);
     }
 
+    // Go to SignUp/Login Page
+    public LoginPage clickSignUpLoginButton(){
+        return goToLoginPage();
+    }
+
+    // Read Logged In as User
+    public String readLoggedInAsUser(){
+        return myFramework.readText(loggedInAsLocator);
+    }
+
+    public AccountDeletedPage clickDeleteAccountButton(){
+        myFramework.click(deleteAccountLocator);
+        return new AccountDeletedPage(myFramework);
+    }
+    public LoginPage logOut(){
+        myFramework.click(logOutLocator);
+        return new LoginPage(myFramework);
+    }
 }

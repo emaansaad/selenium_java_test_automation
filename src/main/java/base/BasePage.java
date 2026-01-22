@@ -1,6 +1,7 @@
 package base;
 
 import pages.HomePage;
+import pages.LoginPage;
 import utils.Framework;
 import org.openqa.selenium.By;
 
@@ -30,7 +31,12 @@ public abstract class BasePage {
         return new HomePage(myFramework);
     }
 
-    // TODO Navigation to Signup/Login Page
+    // Navigation to Signup/Login Page
+    public LoginPage goToLoginPage(){
+        myFramework.click(signUpLoginLocator);
+        return new LoginPage(myFramework);
+    }
+
     // TODO Navigation to Products Page
     // TODO Navigation to Carts Page
     // TODO Navigation to Test Cases Page
