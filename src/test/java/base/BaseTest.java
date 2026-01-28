@@ -29,4 +29,18 @@ public abstract class BaseTest {
         this.framework.quitDriver();
     }
 
+    public HomePage registerUser(){
+        LoginPage loginPage = homePage.goToLoginPage();
+
+        // Fill Sign Up Form in LoginPage & Click Submit
+        SignUpForm formData = Helper.getData("signupform", "validSignUpForm",SignUpForm.class);
+        SignUpPage signUpPage = loginPage.fillSignUpForm(formData);
+
+        // Fill Sign Up Details
+        SignUpData signUpData = Helper.getData("signup", "validSignUp",SignUpData.class);
+        AccountCreatedPage accountCreatedPage = signUpPage.signUp(signUpData);
+
+        // Go to Home Page
+        return accountCreatedPage.clickContinue();
+    }
 }

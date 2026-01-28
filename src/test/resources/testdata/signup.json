@@ -1,0 +1,23 @@
+{
+  "validSignUp": {
+    "gender": "female",
+    "name": "Eman",
+    "email": "eman_2@test.com",
+    "password": "eman@123456",
+    "dayOfBirth": 10,
+    "monthOfBirth": 5,
+    "yearOfBirth": 1995,
+    "newsletter": true,
+    "offers": true,
+    "firstName": "Eman",
+    "lastName": "Saad",
+    "company": "TestCompany",
+    "address1": "Street 1",
+    "address2": "Street 2",
+    "country": "India",
+    "state": "Cairo",
+    "city": "Cairo",
+    "zipcode": "12345",
+    "mobileNumber": "0100000000"
+  }
+}
