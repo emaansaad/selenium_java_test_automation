@@ -1,5 +1,7 @@
 package pages;
 
+import pojoClasses.LoginForm;
+import pojoClasses.SignUpForm;
 import utils.Framework;
 import base.BasePage;
 import org.openqa.selenium.By;
@@ -32,10 +34,10 @@ public class LoginPage extends BasePage
        return myFramework.readText(newUserSignUp);
     }
     // Fill Sign Up Form
-    public SignUpPage fillSignUpForm(String userName, String userEmail)
+    public SignUpPage fillSignUpForm(SignUpForm formData)
     {
-        myFramework.sendKeys(signUpName, userName);
-        myFramework.sendKeys(signUpEmail, userEmail);
+        myFramework.sendKeys(signUpName, formData.getName());
+        myFramework.sendKeys(signUpEmail, formData.getEmail());
         myFramework.click(signUpButton);
         return new SignUpPage(myFramework);
     }
@@ -45,9 +47,9 @@ public class LoginPage extends BasePage
         return myFramework.readText(loginForm);
     }
     // Fill Login Form
-    public BasePage fillLoginForm(String userEmail, String password){
-        myFramework.sendKeys(loginEmailLocator, userEmail);
-        myFramework.sendKeys(loginPasswordLocator, password);
+    public BasePage fillLoginForm(LoginForm loginData){
+        myFramework.sendKeys(loginEmailLocator, loginData.getEmail());
+        myFramework.sendKeys(loginPasswordLocator, loginData.getPassword());
         myFramework.click(loginButtonLocator);
         if(isLoginFailed())
             return this;
