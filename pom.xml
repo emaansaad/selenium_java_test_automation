@@ -13,6 +13,8 @@
         <maven.compiler.target>24</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <seleniumVersion>4.35.0</seleniumVersion>
+        <testngVersion>7.11.0</testngVersion>
+        <jacksonVersion>2.17.0</jacksonVersion>
     </properties>
     <dependencies>
         <dependency>
@@ -32,6 +34,17 @@
             <artifactId>selenium-support</artifactId>
             <version>${seleniumVersion}</version>
             <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jacksonVersion}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testngVersion}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>
