@@ -3,6 +3,7 @@ package pages;
 import utils.Framework;
 import base.BasePage;
 import org.openqa.selenium.By;
+import pojoClasses.SignUpData;
 public class SignUpPage extends BasePage {
     // Data
     private final By enterAccountInfoLocator = By.cssSelector("div>h2.title>b");
@@ -106,5 +107,38 @@ public class SignUpPage extends BasePage {
         return new AccountCreatedPage(myFramework);
     }
 
+    /**
+     * Fills the sign-up form using data from SignUpData object and creates a new account.
+     *
+     * @param data SignUpData object containing all sign-up information
+     * @return AccountCreatedPage after successful sign-up
+     */
+    public AccountCreatedPage signUp(SignUpData data) {
+        selectGender(data.getGender());
+        setName(data.getName());
+        setEmail(data.getEmail());
+        setPassword(data.getPassword());
+        setBirthDate(data.getDayOfBirth(), data.getMonthOfBirth(), data.getYearOfBirth());
+
+        if (data.isNewsletter()) {
+            selectNewsLetterCheckBox();
+        }
+
+        if (data.isOffers()) {
+            selectOffersCheckBox();
+        }
+        setFirstName(data.getFirstName());
+        setLastName(data.getLastName());
+        setCompany(data.getCompany());
+        setAddress1(data.getAddress1());
+        setAddress2(data.getAddress2());
+        setCountry(data.getCountry());
+        setState(data.getState());
+        setCity(data.getCity());
+        setZipcode(data.getZipcode());
+        setMobileNumber(data.getMobileNumber());
+
+        return clickCreateAccount();
+    }
 
 }
